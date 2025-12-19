@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Шифрування Цезаря</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+
+        h2 {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+
+        textarea, input {
+            width: 100%;
+            padding: 6px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .buttons {
+            margin-top: 10px;
+        }
+
+        button {
+            padding: 6px 12px;
+            margin-right: 5px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Шифрування Цезаря</h2>
+
+<label>Текст:</label>
+<textarea id="text" rows="4"></textarea>
+
+<label>Ключ (зсув):</label>
+<input type="number" id="key" value="1">
+
+<div class="buttons">
+    <button onclick="encrypt()">Зашифрувати</button>
+    <button onclick="decrypt()">Розшифрувати</button>
+</div>
+
+<label>Результат:</label>
+<textarea id="result" rows="4" readonly></textarea>
+
+<script>
+    function caesar(text, shift) {
+        let result = '';
+
+        for (let i = 0; i < text.length; i++) {
+            let code = text.charCodeAt(i);
+
+            if (code >= 65 && code <= 90) {
+                result += String.fromCharCode(
+                    ((code - 65 + shift) % 26 + 26) % 26 + 65
+                );
+            } else if (code >= 97 && code <= 122) {
+                result += String.fromCharCode(
+                    ((code - 97 + shift) % 26 + 26) % 26 + 97
+                );
+            } else {
+                result += text[i];
+            }
+        }
+
+        return result;
+    }
+
+    function encrypt() {
+        const text = document.getElementById('text').value;
+        const key = parseInt(document.getElementById('key').value);
+        document.getElementById('result').value = caesar(text, key);
+    }
+
+    function decrypt() {
+        const text = document.getElementById('text').value;
+        const key = parseInt(document.getElementById('key').value);
+        document.getElementById('result').value = caesar(text, -key);
+    }
+</script>
+
+</body>
+</html>
